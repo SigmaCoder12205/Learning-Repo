@@ -6,6 +6,12 @@ make run
 
 ------------------------------------------------------------------------------------------------------------------------------------------
 
+RESUME CLAUDE CHAT: claude --resume 22982287-a68f-4ddf-8066-662a03384f8f
+Open claude: headroom wrap claude
+Stashed changes
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
 how to take an input in C++ and assign it to a value
 where you don't know the data type
 

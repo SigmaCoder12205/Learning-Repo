@@ -1,0 +1,11 @@
+{
+  "enabledPlugins": {
+    "claude-code-setup@anthropic-plugin-directory": true,
+    "impeccable@claude-community": true,
+    "claude-memory@anthropic-plugin-directory": true,
+    "ponytail@claude-community": true,
+    "code-simplifier@anthropic-plugin-directory": true,
+    "planetscale@anthropic-plugin-directory": true,
+    "linear@anthropic-plugin-directory": true
+  }
+}
