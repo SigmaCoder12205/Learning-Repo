@@ -1197,6 +1197,25 @@ Comments
    In the switch case statement in getComputerChoice we didn't have to add a break statement because return get's out of the switch
    anyways
 
+Nice progress on the visual direction—now do a targeted pass using the frontend-design, ui-design, typography-audit, ui-animation, and ui-verification skills (plus Playwright) to fix the two things holding this back: **distinctive, bolder typography** and **effortless, zero-confusion usability** for someone who has never used this app before.
+
+### 1. Signature, High-Impact Typography (Fix Weak/Generic Fonts)
+- **Replace the timid fonts:** Swap out generic thin/regular body fonts for a bold, recognizable font pairing that gives this app an unmistakable brand identity:
+  - *Display / Headings / Event Titles:* Load a distinctive, confident geometric or humanist display font (such as **Space Grotesk**, **Bricolage Grotesque**, or **Outfit**) with heavier weights (`font-semibold` 600 and `font-bold` 700), tight negative letter-spacing (`tracking-tight` / `-0.02em`), and crisp high-contrast `#FAFAFA` white text so headers and block titles feel punchy and authoritative.
+  - *Body & UI Controls:* Pair with **Plus Jakarta Sans** at `font-medium` (500) minimum so labels never look thin or washed out.
+  - *Time & Numbers:* Keep **JetBrains Mono** (`font-medium`, `tabular-nums`) for timestamps and durations so numbers align cleanly.
+- Run a **typography-audit** pass to ensure clear contrast, weight hierarchy, and zero weak/washed-out labels.
+
+### 2. Zero-Learning-Curve UX for Non-Tech Users (Make "Feng Shui" Intuitive)
+Imagine someone who barely uses tech opens this app for the first time—they shouldn't have to guess what "shift", "pinned", "ask", or "Running late" do:
+- **Plain-English labels & subtle hints:** Replace any cryptic jargon or unexplained icons with clear, everyday language and concise micro-copy (e.g., tooltip or subtitle like *"Push upcoming flexible blocks back"* on the **Running late** dock, and clear visual badges like **Flexible** vs **Fixed** instead of internal mode names).
+- **Clear visual affordances:**
+  - Show a subtle, friendly empty-state cue on blank time slots (like a faint `+ Click to schedule` on hover) and a short one-line helper in the Tasks drawer (e.g., *"Add a task below, or drag one onto your timeline"*).
+  - Add a dismissible, ultra-minimal **1-step welcome banner or `?` quick-guide popover** that explains in 3 short bullet points how the day schedule, flexible blocks, and "Running late" button work—without cluttering the screen once dismissed.
+- **Simplify noisy controls:** Hide advanced/secondary options behind clean progressive disclosure (e.g., hover actions or a compact `...` menu on blocks) so the default screen feels calm, obvious, and effortless.
+
+### 3. Visual QA in Playwright
+- Start/reload the dev server, open `http://localhost:5173/` in **Playwright**, take screenshots of both the initial first-time user view and an active schedule state, and run **ui-verification** to verify that the fonts look bold and distinctive and that a first-time user can immediately understand every button on screen.
 
 How hard was it?: Easy
 Do you understand the code: Yep 

@@ -1,14 +1,20 @@
 #include <iostream>
 #include <string>
+
 #include "projects/dynamic_value.h"
 #include "projects/check_dynamic_value.h"
 
 void menu();
 void parse();
+void showBalance();
+void deposit();
+void withdraw();
+
 
 int main(){
     std::string temp = "";
     double choice;
+    double balance = 0.0;
     menu();
     std::cout << "< ";
     std::cin >> temp; 
@@ -55,6 +61,20 @@ void menu(){
     std::cout << "========================" << std::endl;
 }
 
-void parse(){
-    
+void parse(int choice){
+    switch (choice){
+    case 1: 
+        showBalance();
+    break;
+    case 2: 
+        deposit();       
+    break;
+    case 3:
+        withdraw();
+    break;
+    case 4: break;    
+
+    default:
+        break;
+    }
 }
