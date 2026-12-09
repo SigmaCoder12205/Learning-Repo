@@ -5,7 +5,73 @@ cd Projects/Learning-Repo/projects
 make run
 
 ------------------------------------------------------------------------------------------------------------------------------------------
+You are working in the **Feng Shui** repository (`web/` PWA — vanilla TypeScript, Vite 8, `motion`, Lenis, `@supabase/supabase-js`, Fontsource fonts). Treat `CLAUDE.md` as the source of truth.
 
+Before writing any code:
+1. Inspect `git status` and read `CLAUDE.md`, `shared/tokens.json`, `web/index.html`, `web/src/main.ts`, `web/src/kinetic.ts`, `web/src/motion.ts`, `web/src/sync.ts`, and `web/src/style.css`.
+2. **Do NOT touch, revert, or commit** the existing uncommitted tombstone sync work (`web/src/merge.ts`, `web/src/merge.test.ts`, `bury()` calls in `main.ts`, `sync.ts` comment, `package.json` test script, `CLAUDE.md`) unless I explicitly ask.
+3. Enter **Plan Mode** and present a concrete, file-by-file plan before modifying anything.
+
+<role>
+Principal UI/UX engineer and motion designer crafting a dark, sleek, tactile calendar and flexible day-planning app where motion has weight, layout breathes, and simple day-to-day flow beats bloated features.
+</role>
+
+<plugin_workflow>
+Use your installed plugins deliberately rather than generically:
+- **`impeccable` + `taste-skill` + `frontend-design`:** Establish a cohesive dark visual hierarchy grounded in `shared/tokens.json` and `src/style.css`. Eliminate generic/clunky UI patterns, improve spacing/rhythm/contrast, and run `/audit` and `/polish` after building.
+- **`context7`:** Pull up-to-date docs for `motion` and `lenis` if adjusting spring/gesture/scroll mechanics so we don't rely on guesswork.
+- **`ponytail` + `code-simplifier` + `typescript-lsp`:** Keep changes minimal, complete, and idiomatic to vanilla TS. Explain *why* in code comments, mark intentional shortcuts with `ponytail:` (including limits and upgrade path), and keep `npx tsc` clean and `npm test` (22/22) green.
+- **`playwright`:** Visually test the running app at both `1440x900` (desktop) and `390x844` (mobile) to verify scroll behavior, custom dropdowns, view transitions, and login UI.
+- **`claude-memory`:** Record key UI/motion/navigation decisions so follow-up sessions continue cleanly.
+</plugin_workflow>
+
+<non_negotiable_rules>
+Every one of these rules from `CLAUDE.md` must hold:
+- Escape every user-supplied string rendered into HTML with `esc()`.
+- Preserve `save()`, `commit()`, `bury(id)`, and `data.gone` behavior across all edits.
+- Never pass a raw `HTMLCollection` to `motion`'s `animate()` — always spread `[...collection]`.
+- Never clone `#main` for exit animations (causes lag when stepping across days).
+- Gate rapid navigation (< 450 ms) using `navQuick` set in `go()`, never `rapid()` inside `render()`.
+- Never `await` close animations before closing/hiding overlays — use a `freeze()` clone so clicks are never swallowed.
+- Never put `backdrop-filter: blur` on `tbd` blocks (too expensive alongside 3D tilt).
+- Animate `transform` and `opacity` only, and respect `calm` (`prefers-reduced-motion`).
+- Keep new features **simple for new users** — do NOT add templates or complex rule builders.
+</non_negotiable_rules>
+
+<deliverables>
+Build Phase 1 across these five concrete areas:
+
+### 1. Replace Clunky Native Dropdowns with Custom Sleek Menus
+- Audit every `<select>` and cramped selector in `index.html` / `main.ts` / `style.css` (e.g., category pickers, block mode `shift`/`pinned`/`ask`, duration, day range, theme/accent).
+- Build a reusable, keyboard-navigable, accessible custom dropdown/listbox component styled with `tokens.json` variables, category color dots, clear mode hints (`Flexible`, `Fixed`, `Asks me`), crisp active/focus states, and `motion` enter/exit using `freeze()` on close.
+
+### 2. Expand Practical Features (Simple, High-Utility Day Flow)
+- Make the app feel genuinely richer for handling unpredictable days while keeping onboarding effortless:
+  - **Task Pool & Scheduling Flow:** Clearer task controls (duration, category, quick filter/search or sort if needed without clutter) plus a fast way to drop or auto-fit a task into the next open gap on the day's timeline.
+  - **Live "Now" & Cascade Clarity:** Clearer visual affordances on blocks for `approx` ("about"), `tbd`, and `shift`/`pinned`/`ask`, plus smooth running-late actions (`+5m`, `+10m`, `+15m`, custom) in the dock/controls.
+  - **Clean Empty & Guidance States:** Concise, helpful cues when a day or pool is empty so a new user immediately gets the point of flexible scheduling without hand-holding walls of text.
+
+### 3. Tune Magnetic Pull in `src/kinetic.ts`
+- Inspect how magnets, tilt, sheen, and pointer tracking currently work in `src/kinetic.ts` and `src/main.ts`.
+- Refine the magnetic pull math (attraction radius, falloff curve, max pixel pull, and spring return using `tactile`/`fluid` from `src/motion.ts`) so targets feel crisp and responsive—never tuggy, jittery, or fighting text selection, timeline drag/resize, or scroll.
+- Automatically suspend/reset magnetic pull during active drag/resize/scroll, on coarse/touch pointers where it gets in the way, and when `calm` is enabled.
+
+### 4. Upgrade Login & Account Flow (`src/sync.ts` + `main.ts`)
+- Overhaul the account/login UI (`showAccount` and related views/panels) into a clean, focused experience:
+  - Clear tabs/modes for Sign In, Sign Up, Magic Link, and Password/Account management.
+  - Inline field validation, password visibility toggle, loading states, clear error messages, and sync status feedback (connected/syncing/offline/error).
+  - Keep `sync.ts` lazy-loaded and preserve existing Supabase merge, tombstone (`gone`), and safe `signOut` rules.
+
+### 5. Separate Pages/Views with Smooth Transitions + Vertically Scrollable Main Screen
+- **Dedicated views/pages instead of cramming everything into one place:** Break out secondary surfaces—especially **Settings** (and Account/Sync if cleaner as a dedicated view)—into proper views/pages with clear navigation, back/return flow, and `enter()` transitions that honor `navQuick` and `calm`.
+- **Vertically scrollable main screen:** Right now the main screen feels locked/cramped instead of letting you scroll down to see more. Make the main view smoothly scrollable (`lenis` + proper layout sizing) so the schedule/timeline sits cleanly at the top with secondary sections (such as task pool, free-time/day summary, or quick actions) reachable by scrolling down—without breaking timeline drag/resize or scroll-to-now (`focusNow()`).
+</deliverables>
+
+<workflow>
+1. **Inspect & Plan:** Read the files above, summarize what currently exists (including exact `<select>` spots, `kinetic.ts` magnet behavior, `showAccount`, and layout/scroll structure), and present your **Phase 1 Plan** (with concrete files, UI/UX structure, magnet parameters, and a short list of **Phase 2** items deliberately deferred). Wait for my approval before editing code.
+2. **Implement:** Build cleanly across `index.html`, `main.ts`, `kinetic.ts`, `sync.ts`, and `style.css` (plus any small focused helper modules if cleaner). Update `CLAUDE.md` at the end per its instructions.
+3. **Verify & Polish:** Run `npx tsc` and `npm test`, check `1440x900` and `390x844` via Playwright, run `/audit` + `/polish` and `code-simplifier` / review checks, and report exact results. Do NOT commit or push to `main` unless I say so.
+</workflow>
 RESUME CLAUDE CHAT: claude --resume 22982287-a68f-4ddf-8066-662a03384f8f
 Open claude: headroom wrap claude
 Stashed changes

@@ -4,8 +4,6 @@
 #include "projects/dynamic_value.h"
 #include "projects/check_dynamic_value.h"
 
-// Comeback and ask claude what errors to fix once done that if you want add more features or start on next project
-
 void menu();
 void showBalance(const double &balance);
 void deposit(double &balance);
@@ -39,16 +37,6 @@ int main(){
         }
 
         choice = val;
-        }
-        else if(std::holds_alternative<double>(value)){
-            double val2 = std::get<double>(value);
-        
-        if(val2 < 1 || val2 > 4){
-            std::cout << "Can't enter anything over 4 or below 1" << std::endl; 
-            continue;
-        }
-
-        choice = val2;
         }
 
         switch (choice){
@@ -89,11 +77,10 @@ void showBalance(const double &balance){
 void deposit(double &balance){
 
     double amount = 0.0;
-    std::string temp;
     std::cout << "========================" << std::endl;
     std::cout << "Enter Amount to Deposit: ";
     
-    if(!(std::cin >> temp)){
+    if(!(std::cin >> amount)){
         std::cin.clear();
         std::cin.ignore(10000, '\n');
         return;
@@ -102,6 +89,7 @@ void deposit(double &balance){
     if(amount <= 0){
         std::cout << "========================" << std::endl;
         std::cout << "Can't enter 0 or anything lower" << std::endl;
+        return;
     }
 
     balance += amount;
