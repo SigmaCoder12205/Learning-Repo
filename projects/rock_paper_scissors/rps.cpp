@@ -14,10 +14,15 @@ bool isOnlyLetters(std::string &str){
 
 int main(){
     std::string temp = "";
-    menu();
-    std::getline(std::cin, temp); 
 
-    
+    while(true){
+        menu();
+        std::getline(std::cin, temp); 
+        if(!isOnlyLetters(temp)){
+            std::cout << "Only able to enter letters" << std::endl;
+            continue;
+        }
+    }
 
     return 0;
 }
@@ -27,7 +32,7 @@ void menu(){
     std::cout << "   Rock Paper Scissors   " << std::endl;
     std::cout << "=========================" << std::endl;
     std::cout << "=========================" << std::endl;
-    std::cout << "> " << std::endl;
+    std::cout << "> ";
 }
 
-// Comeback: add the alpha type check once check that theres no number check if it is equal to rock paper or scissors with making all chacters lowercase
+// Comeback: check if it is equal to rock paper or scissors with making all chacters lowercase
